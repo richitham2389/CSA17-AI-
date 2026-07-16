@@ -1,0 +1,32 @@
+from collections import deque
+
+def valid(m, c):
+    return (m == 0 or m >= c) and (3-m == 0 or 3-m >= 3-c)
+
+def solve():
+    visited = set()
+    q = deque([(3,3,1)])
+    
+    while q:
+        m, c, b = q.popleft()
+        if (m, c, b) in visited:
+            continue
+        print((m, c, b))
+        visited.add((m, c, b))
+        
+        if m == 0 and c == 0:
+            print("Goal reached")
+            return
+        
+        moves = [(1,0),(2,0),(0,1),(0,2),(1,1)]
+        
+        for dm, dc in moves:
+            if b == 1:
+                nm, nc = m-dm, c-dc
+            else:
+                nm, nc = m+dm, c+dc
+            
+            if 0 <= nm <= 3 and 0 <= nc <= 3 and valid(nm, nc):
+                q.append((nm, nc, 1-b))
+
+solve()
