@@ -1,0 +1,24 @@
+def vacuum():
+    state = ['A','D','D']  # Location, RoomA, RoomB
+    
+    while True:
+        if state[1] == 'C' and state[2] == 'C':
+            print("All clean!")
+            break
+        
+        if state[0] == 'A':
+            if state[1] == 'D':
+                state[1] = 'C'
+                print("Suck A")
+            else:
+                state[0] = 'B'
+                print("Move Right")
+        else:
+            if state[2] == 'D':
+                state[2] = 'C'
+                print("Suck B")
+            else:
+                state[0] = 'A'
+                print("Move Left")
+
+vacuum()
